@@ -16,6 +16,14 @@ class CareerBrand(unittest.TestCase):
                 self.assertNotRegex(text, r'HEAD\s*HUNTER')
                 self.assertIn('SCOUTIA', text)
 
+    def test_home_does_not_sell_agent_screening(self):
+        # 審査のしかたを簡単にする方向で見直しているため、「厳しい審査を通過した」とは書かない（2026-12-29）。
+        # 「公認」は、国の公認と読まれないように「SCOUTIA公認」とつなげる（人物カードの小さな札だけは「公認エージェント」のまま）。
+        text = (ROOT / HOME).read_text()
+        self.assertNotIn('審査', text)
+        without_badges = text.replace('<span class="hh-badge">公認エージェント</span>', '')
+        self.assertNotRegex(without_badges, r'(?<!SCOUTIA)公認')
+
     def test_three_home_logos_use_official_local_assets(self):
         text = (ROOT / HOME).read_text()
         sources = re.findall(r'<img class="career-brand-logo" src="(/[^\"]+)" alt="SCOUTIA"', text)
