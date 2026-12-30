@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/headhunter-kyusyokusha-v5.html", "destination": "/", "permanent": true },
+    { "source": "/headhunter-kyusyokusha-v6.html", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/privacy", "destination": "/privacy.html" },

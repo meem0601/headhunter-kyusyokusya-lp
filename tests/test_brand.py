@@ -1,4 +1,5 @@
 import hashlib
+import json
 import re
 import subprocess
 import unittest
@@ -15,6 +16,13 @@ class CareerBrand(unittest.TestCase):
                 text = (ROOT / name).read_text()
                 self.assertNotRegex(text, r'HEAD\s*HUNTER')
                 self.assertIn('SCOUTIA', text)
+
+    def test_only_current_pages_are_published(self):
+        # 旧名「HEADHUNTER」の古いLP（v5・v6）は、URLを直接打つと開けていたため削除した（2026-12-30）。
+        # 古いURLは今のLPへ転送する。元のファイルは git の履歴（f333d99）に残っている。
+        self.assertEqual({p.name for p in ROOT.glob('*.html')}, set(PAGES))
+        redirects = {r['source']: r['destination'] for r in json.loads((ROOT / 'vercel.json').read_text())['redirects']}
+        self.assertEqual(redirects, {f'/headhunter-kyusyokusha-v{n}.html': '/' for n in (5, 6)})
 
     def test_home_does_not_sell_agent_screening(self):
         # 審査のしかたを簡単にする方向で見直しているため、「厳しい審査を通過した」とは書かない（2026-12-29）。
