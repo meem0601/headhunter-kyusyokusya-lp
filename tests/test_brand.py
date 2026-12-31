@@ -17,6 +17,13 @@ class CareerBrand(unittest.TestCase):
                 self.assertNotRegex(text, r'HEAD\s*HUNTER')
                 self.assertIn('SCOUTIA', text)
 
+    def test_line_card_media_stays(self):
+        # SCOUTIA本部のLINEで送ったカードの動画と画像。LINEは開くたびにこのURLを読むので、消すと送信済みのカードが壊れる。
+        # 置き場所が /t/<36文字>/ なのは、配信システムがURLを計測用リンクに置き換えるときに、この形だけ対象外になるため。
+        folder = ROOT / 't' / 'd660d903-aa1c-429d-b648-2d7755a6dcc1'  # 2026-12-31 投稿クリエイティブのお知らせ
+        self.assertEqual({f.name for f in folder.iterdir()}, {'announce.mp4', 'announce.jpg'})
+        self.assertLess((folder / 'announce.jpg').stat().st_size, 1_000_000)  # LINEの上限（最初の画像は1MBまで）
+
     def test_only_current_pages_are_published(self):
         # 旧名「HEADHUNTER」の古いLP（v5・v6）は、URLを直接打つと開けていたため削除した（2026-12-30）。
         # 古いURLは今のLPへ転送する。元のファイルは git の履歴（f333d99）に残っている。
